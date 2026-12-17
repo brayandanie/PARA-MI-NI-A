@@ -1,0 +1,1095 @@
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el Amor de mi Vida ❤️</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        blush: '#F4DCE0',
+                        dustyRose: '#D49A9A',
+                        burgundy: '#6D2E46',
+                        deepWine: '#4A1C2F',
+                        gold: '#C5A059',
+                        lightGold: '#E6D2A2'
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Base y Scrollbar */
+        html {
+            scroll-behavior: smooth;
+            background-color: #FAF6F0;
+            color: #4A1C2F;
+        }
+        
+        body {
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Textura sutil de papel de fondo */
+        .bg-paper {
+            background-color: #FAF6F0;
+            background-image: radial-gradient(#D49A9A 0.5px, transparent 0.5px), radial-gradient(#D49A9A 0.5px, #FAF6F0 0.5px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            background-opacity: 0.1;
+        }
+
+        /* Animaciones de Scroll (Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Estilos del Sobre Digital --- */
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: #E8C6C8;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 15px 35px rgba(74, 28, 47, 0.15);
+            transition: transform 0.5s ease;
+        }
+        @media (min-width: 640px) {
+            .envelope { width: 420px; height: 280px; }
+        }
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(0 0, 50% 55%, 100% 0);
+            background-color: #DDAFB2;
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.7s;
+            z-index: 4;
+            border-radius: 12px 12px 0 0;
+        }
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+            background-color: #F4DCE0;
+            z-index: 3;
+            border-radius: 0 0 12px 12px;
+            box-shadow: inset 0 -10px 20px rgba(109, 46, 70, 0.05);
+        }
+        .envelope-pocket-right {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(50% 52%, 100% 0, 100% 100%);
+            background-color: #EBCED2;
+            z-index: 3;
+            border-radius: 0 0 12px 0;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            background: radial-gradient(circle at 30% 30%, #9E2A2B, #6D1418);
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.2);
+            border: 2px solid #C5A059;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .letter-card {
+            position: absolute;
+            bottom: 10px;
+            left: 5%;
+            width: 90%;
+            height: 90%;
+            background: #FFFDF9;
+            border-radius: 8px;
+            z-index: 2;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid #E6D2A2;
+        }
+
+        /* Estado Abierto del Sobre */
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+        .envelope-wrapper.open .letter-card {
+            transform: translateY(-100px);
+        }
+
+        /* --- Polaroids --- */
+        .polaroid {
+            background: #fff;
+            padding: 12px 12px 24px 12px;
+            box-shadow: 0 10px 25px rgba(74, 28, 47, 0.12);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.06) translateY(-10px) !important;
+            z-index: 20;
+            box-shadow: 0 20px 40px rgba(74, 28, 47, 0.2);
+        }
+        .polaroid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+        /* Cinta adhesiva estética */
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 90px;
+            height: 24px;
+            background-color: rgba(230, 210, 162, 0.55);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            backdrop-filter: blur(2px);
+        }
+
+        /* --- Tarjetas Giratorias 3D (Flip Cards) --- */
+        .flip-card {
+            perspective: 1000px;
+            height: 220px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner,
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(109, 46, 70, 0.08);
+        }
+        .flip-card-front {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAF0F2 100%);
+            border: 1.5px solid #E6D2A2;
+        }
+        .flip-card-back {
+            background: linear-gradient(135deg, #6D2E46 0%, #4A1C2F 100%);
+            color: #FAF6F0;
+            transform: rotateY(180deg);
+            border: 1.5px solid #C5A059;
+        }
+
+        /* --- Disco de Vinilo Giratorio --- */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning {
+            animation: spinVinyl 4s linear infinite;
+        }
+        .vinyl-paused {
+            animation: spinVinyl 4s linear infinite;
+            animation-play-state: paused;
+        }
+
+        /* --- Sello de Cupón Canjeado --- */
+        @keyframes stampPop {
+            0% { transform: translate(-50%, -50%) scale(2.5) rotate(-15deg); opacity: 0; }
+            60% { transform: translate(-50%, -50%) scale(0.9) rotate(-12deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(-12deg); opacity: 1; }
+        }
+        .stamp-redeemed {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-12deg);
+            border: 3px double #9E2A2B;
+            color: #9E2A2B;
+            padding: 6px 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 6px;
+            background: rgba(255, 253, 249, 0.92);
+            animation: stampPop 0.4s ease forwards;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Ticket border */
+        .coupon-card {
+            background: #FFFDF9;
+            border: 2px dashed #C5A059;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Botón con pulso suave */
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(197, 160, 89, 0); }
+        }
+        .btn-pulse {
+            animation: softPulse 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-paper text-deepWine antialiased selection:bg-dustyRose selection:text-white">
+
+    <!-- Canvas de Pétalos/Corazones Flotantes de Fondo -->
+    <canvas id="bgCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- ==========================================
+         1. SECCIÓN DE BIENVENIDA (HERO)
+    =========================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center z-20 transition-all duration-1000 px-4 bg-gradient-to-b from-cream via-blush/40 to-cream">
+        <div class="text-center max-w-2xl mx-auto p-8 sm:p-12 rounded-3xl bg-white/60 backdrop-blur-md border border-lightGold shadow-2xl">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush/60 text-burgundy text-xs tracking-widest uppercase font-medium mb-6 border border-dustyRose/30">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+                Un detalle especial para ti
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+            </div>
+            
+            <!-- Nombre editable: Haz clic o cámbialo en el código -->
+            <p class="font-serif italic text-burgundy/80 text-lg sm:text-xl mb-2">Con todo mi corazón,</p>
+            <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-burgundy mb-6 drop-shadow-sm leading-tight">
+                Para el amor de mi vida
+            </h1>
+            
+            <p class="text-deepWine/80 text-sm sm:text-base font-light leading-relaxed mb-10 max-w-md mx-auto">
+                Preparé este pequeño rincón lleno de nuestros recuerdos, palabras que nacen de mi alma y sorpresas pensadas solo para sacarte una sonrisa.
+            </p>
+            
+            <button onclick="openGift()" class="btn-pulse group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-burgundy text-cream font-medium tracking-wide shadow-lg hover:bg-deepWine transition-all duration-300 transform hover:scale-105 cursor-pointer border border-gold/50">
+                <i data-lucide="gift" class="w-5 h-5 text-lightGold group-hover:rotate-12 transition-transform"></i>
+                <span>Abrir mi regalo</span>
+            </button>
+            <p class="text-[11px] text-burgundy/50 mt-4 flex items-center justify-center gap-1">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Activa el sonido para una mejor experiencia
+            </p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal (se desbloquea suavemente al abrir el regalo) -->
+    <main id="mainContent" class="relative z-10 hidden opacity-0 transition-opacity duration-1000 pb-24">
+
+        <!-- ==========================================
+             2. CONTADOR DE TIEMPO JUNTOS
+        =========================================== -->
+        <section class="py-20 px-4 reveal">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="text-gold tracking-widest uppercase text-xs font-semibold">Cada segundo cuenta</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-burgundy mt-2 mb-3">Nuestro Tiempo Juntos</h2>
+                <div class="w-20 h-0.5 bg-gold mx-auto mb-8"></div>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-lightGold shadow-md">
+                        <div id="days" class="font-serif text-4xl sm:text-5xl font-bold text-burgundy">0</div>
+                        <div class="text-xs uppercase tracking-widest text-dustyRose font-medium mt-2">Días</div>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-lightGold shadow-md">
+                        <div id="hours" class="font-serif text-4xl sm:text-5xl font-bold text-burgundy">00</div>
+                        <div class="text-xs uppercase tracking-widest text-dustyRose font-medium mt-2">Horas</div>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-lightGold shadow-md">
+                        <div id="minutes" class="font-serif text-4xl sm:text-5xl font-bold text-burgundy">00</div>
+                        <div class="text-xs uppercase tracking-widest text-dustyRose font-medium mt-2">Minutos</div>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-lightGold shadow-md">
+                        <div id="seconds" class="font-serif text-4xl sm:text-5xl font-bold text-burgundy">00</div>
+                        <div class="text-xs uppercase tracking-widest text-dustyRose font-medium mt-2">Segundos</div>
+                    </div>
+                </div>
+
+                <!-- Selector discreto de fecha para personalizar al instante -->
+                <div class="mt-8 inline-flex flex-wrap items-center justify-center gap-2 bg-white/60 px-4 py-2 rounded-full border border-dustyRose/30 text-xs text-burgundy/80">
+                    <i data-lucide="calendar-heart" class="w-4 h-4 text-gold"></i>
+                    <span>Desde nuestra fecha especial:</span>
+                    <input type="date" id="startDateInput" class="bg-transparent border-b border-gold/50 text-burgundy font-medium focus:outline-none cursor-pointer px-1">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. CARTA INTERACTIVA (SOBRE CON SELLO)
+        =========================================== -->
+        <section class="py-20 px-4 reveal">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="text-gold tracking-widest uppercase text-xs font-semibold">Palabras del alma</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-burgundy mt-2 mb-3">Tengo una carta para ti</h2>
+                <p class="text-deepWine/70 text-sm mb-14">Haz clic en el sello de cera para abrir el sobre y leer mi mensaje.</p>
+                
+                <div class="flex justify-center items-center py-6">
+                    <div id="envelopeWrapper" class="envelope-wrapper" onclick="openEnvelope()">
+                        <div class="envelope">
+                            <!-- Solapa superior -->
+                            <div class="envelope-flap"></div>
+                            <!-- Carta interior -->
+                            <div class="letter-card">
+                                <p class="font-script text-3xl text-burgundy mb-2">Mi Amor,</p>
+                                <p class="text-xs text-deepWine/70 italic">Haz clic aquí para leer toda la carta...</p>
+                            </div>
+                            <!-- Bolsillo frontal -->
+                            <div class="envelope-pocket"></div>
+                            <div class="envelope-pocket-right"></div>
+                            <!-- Sello de cera -->
+                            <div class="wax-seal">
+                                <i data-lucide="heart" class="w-6 h-6 text-lightGold fill-lightGold"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. GALERÍA DE RECUERDOS (POLAROIDS)
+        =========================================== -->
+        <section class="py-20 px-4 reveal">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="text-gold tracking-widest uppercase text-xs font-semibold">Instantes eternos</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-burgundy mt-2 mb-3">Nuestros Recuerdos Favoritos</h2>
+                    <div class="w-20 h-0.5 bg-gold mx-auto mb-4"></div>
+                   <p class="text-deepWine/70 text-sm max-w-lg mx-auto mb-6">
+                    </p>
+                    
+                    
+                </div>
+
+                <!-- Grid de Polaroids -->
+                <div id="polaroidGallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 px-4">
+                    <!-- Las Polaroids se generan desde JS para fácil personalización -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. RAZONES POR LAS QUE TE AMO (FLIP CARDS)
+        =========================================== -->
+        <section class="py-20 px-4 bg-blush/25 reveal">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="text-gold tracking-widest uppercase text-xs font-semibold">Infinitas razones</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-burgundy mt-2 mb-3">Razones por las que te amo</h2>
+                    <div class="w-20 h-0.5 bg-gold mx-auto mb-4"></div>
+                    <p class="text-deepWine/70 text-sm">Pasa el mouse o toca cada tarjeta para descubrir un secreto.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Tarjeta 1 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="font-script text-4xl text-gold mb-2">01</span>
+                                <i data-lucide="smile" class="w-8 h-8 text-burgundy mb-2"></i>
+                                <p class="font-serif text-burgundy font-medium">Tu sonrisa</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="font-serif italic text-base leading-relaxed">
+                                    "Porque tu sonrisa tiene el superpoder de iluminar hasta mis días más grises y hacer que todo valga la pena."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="font-script text-4xl text-gold mb-2">02</span>
+                                <i data-lucide="sparkles" class="w-8 h-8 text-burgundy mb-2"></i>
+                                <p class="font-serif text-burgundy font-medium">Tu forma de ser</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="font-serif italic text-base leading-relaxed">
+                                    "Amo tu corazón tan noble, tu dulzura y la manera en que cuidas a las personas que quieres."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="font-script text-4xl text-gold mb-2">03</span>
+                                <i data-lucide="coffee" class="w-8 h-8 text-burgundy mb-2"></i>
+                                <p class="font-serif text-burgundy font-medium">Nuestra complicidad</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="font-serif italic text-base leading-relaxed">
+                                    "Porque contigo hasta el silencio es cómodo y las risas por tonterías son mis momentos favoritos."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 4 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="font-script text-4xl text-gold mb-2">04</span>
+                                <i data-lucide="sun" class="w-8 h-8 text-burgundy mb-2"></i>
+                                <p class="font-serif text-burgundy font-medium">Mi paz</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="font-serif italic text-base leading-relaxed">
+                                    "Tus abrazos son mi lugar seguro en el mundo; en tus brazos siempre encuentro calma."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 5 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="font-script text-4xl text-gold mb-2">05</span>
+                                <i data-lucide="compass" class="w-8 h-8 text-burgundy mb-2"></i>
+                                <p class="font-serif text-burgundy font-medium">Tu apoyo</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="font-serif italic text-base leading-relaxed">
+                                    "Porque crees en mí incluso cuando yo dudo, y me inspiras a ser una mejor persona cada día."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 6 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="font-script text-4xl text-gold mb-2">06</span>
+                                <i data-lucide="heart" class="w-8 h-8 text-burgundy mb-2"></i>
+                                <p class="font-serif text-burgundy font-medium">Simplemente tú</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="font-serif italic text-base leading-relaxed">
+                                    "Porque no necesito una razón exacta para amarte: te amo por ser exactamente quien eres."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. CUPONERA DE AMOR INTERACTIVA
+        =========================================== -->
+        <section class="py-20 px-4 reveal">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="text-gold tracking-widest uppercase text-xs font-semibold">Válidos sin fecha de caducidad</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-burgundy mt-2 mb-3">Cuponera de Amor</h2>
+                    <div class="w-20 h-0.5 bg-gold mx-auto mb-4"></div>
+                    <p class="text-deepWine/70 text-sm">Elige el que quieras y presiona "Canjear". ¡Prometo cumplirlo!</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="couponsContainer">
+                    <!-- Cupones generados por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. CIERRE ROMÁNTICO
+        =========================================== -->
+        <footer class="pt-16 pb-10 px-4 text-center reveal">
+            <div class="max-w-2xl mx-auto bg-white/80 backdrop-blur-md rounded-3xl p-10 sm:p-14 border border-lightGold shadow-xl">
+                <i data-lucide="heart" class="w-10 h-10 text-burgundy fill-dustyRose/40 mx-auto mb-4"></i>
+                <h2 class="font-script text-5xl sm:text-6xl text-burgundy mb-4">Siempre tú y yo</h2>
+                <p class="text-deepWine/80 text-sm sm:text-base leading-relaxed mb-8 font-light">
+                    Gracias por existir, por coincidir conmigo en esta vida y por llenar mis días de amor. Este es solo un pequeño detalle comparado con todo lo que mereces.
+                </p>
+                
+                <button onclick="launchHeartRain(event)" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-burgundy to-deepWine text-cream font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all cursor-pointer border border-gold/40">
+                    <i data-lucide="heart" class="w-5 h-5 fill-lightGold text-lightGold"></i>
+                    <span>Te amo mucho</span>
+                </button>
+                
+                <p class="text-xs text-burgundy/50 mt-8 font-serif italic">
+                    Hecho con todo mi amor solo para ti. ❤️
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         REPRODUCTOR DE MÚSICA FLOTANTE (ESTILO VINILO)
+    =========================================== -->
+    <div id="musicPlayer" class="fixed bottom-5 right-5 z-40 transition-all duration-500">
+        <!-- Estado Expandido -->
+        <div id="playerExpanded" class="bg-white/95 backdrop-blur-md border border-lightGold rounded-full shadow-2xl p-2 pr-4 flex items-center gap-3">
+            <!-- Disco de Vinilo -->
+            <div id="vinylDisc" class="w-12 h-12 rounded-full bg-neutral-900 border-2 border-neutral-800 relative flex items-center justify-center shadow-inner vinyl-paused cursor-pointer flex-shrink-0" onclick="toggleMusic()">
+                <div class="w-4 h-4 rounded-full bg-burgundy border border-gold flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-cream"></div>
+                </div>
+            </div>
+            
+            <!-- Info de la pista -->
+            <div class="min-w-[110px]">
+                <p id="trackTitle" class="text-xs font-semibold text-burgundy truncate max-w-[130px]">Caja Musical</p>
+                <p id="trackSubtitle" class="text-[10px] text-dustyRose">Melodía romántica</p>
+            </div>
+
+            <!-- Controles -->
+            <div class="flex items-center gap-1.5">
+                <button onclick="toggleMusic()" class="w-8 h-8 rounded-full bg-burgundy text-cream flex items-center justify-center hover:bg-deepWine transition cursor-pointer" title="Reproducir / Pausar">
+                    <i id="playIcon" data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
+                </button>
+                
+                <!-- Subir MP3 propio -->
+                <label class="w-8 h-8 rounded-full bg-blush/60 text-burgundy flex items-center justify-center hover:bg-blush transition cursor-pointer" title="Cargar tu propia canción MP3">
+                    <i data-lucide="music" class="w-3.5 h-3.5"></i>
+                    <input type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)">
+                </label>
+
+                <button onclick="togglePlayerMinimize()" class="w-6 h-6 rounded-full text-burgundy/60 hover:text-burgundy flex items-center justify-center cursor-pointer" title="Minimizar">
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Estado Minimizado -->
+        <button id="playerMinimized" onclick="togglePlayerMinimize()" class="hidden w-12 h-12 rounded-full bg-burgundy text-lightGold shadow-2xl border border-gold flex items-center justify-center hover:scale-110 transition cursor-pointer">
+            <i data-lucide="disc-3" class="w-6 h-6 animate-spin" style="animation-duration: 5s;"></i>
+        </button>
+    </div>
+
+    <!-- ==========================================
+         MODAL DE LA CARTA COMPLETA
+    =========================================== -->
+    <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deepWine/60 backdrop-blur-sm">
+        <div class="bg-[#FFFDF9] max-w-lg w-full rounded-2xl p-8 sm:p-10 shadow-2xl border-2 border-lightGold relative max-h-[85vh] overflow-y-auto">
+            <button onclick="closeLetterModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-blush/50 text-burgundy flex items-center justify-center hover:bg-blush transition cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <i data-lucide="heart" class="w-6 h-6 text-gold mx-auto mb-2"></i>
+                <h3 class="font-script text-4xl text-burgundy">Para ti, mi amor</h3>
+                <div class="w-16 h-px bg-gold mx-auto mt-2"></div>
+            </div>
+
+            <!-- Texto de la carta (editable directamente haciendo clic o en el código) -->
+            <div class="font-serif text-deepWine/90 text-sm sm:text-base leading-relaxed space-y-4">
+                <p>Mi amor,</p>
+                <p>
+                    A veces me detengo a pensar en la increíble suerte que tuve el día en que nuestros caminos se cruzaron. Desde entonces, cada día contigo se ha convertido en un capítulo hermoso que no quiero que termine nunca.
+                </p>
+                <p>
+                    Me encanta la manera en que transformas los momentos simples en recuerdos inolvidables. Amo tu risa, tu mirada y esa paz infinita que siento cada vez que me abrazas.
+                </p>
+                <p>
+                    Prometo seguir eligiéndote cada día, cuidarte, escucharte y celebrar cada uno de tus sueños como si fueran los míos. Gracias por ser mi compañera, mi mejor amiga y el amor de mi vida.
+                </p>
+                <p class="pt-4 text-right font-script text-3xl text-burgundy">
+                    Con todo mi amor, <br> Tu persona favorita
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL LIGHTBOX PARA FOTOS
+    =========================================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-deepWine/80 backdrop-blur-md" onclick="closeLightbox()">
+        <div class="bg-white p-4 pb-6 rounded-xl max-w-lg w-full shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-burgundy text-cream flex items-center justify-center shadow-lg hover:bg-deepWine transition cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Recuerdo" class="w-full max-h-[65vh] object-cover rounded-lg mb-4">
+            <p id="lightboxDate" class="text-xs uppercase tracking-widest text-gold font-semibold text-center"></p>
+            <p id="lightboxCaption" class="font-serif italic text-burgundy text-center text-lg mt-1"></p>
+        </div>
+    </div>
+
+    <!-- Audio real oculto (para cuando el usuario suba su MP3) -->
+    <audio id="customAudio" loop></audio>
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // ------------------------------------------
+        // 1. CONFIGURACIÓN INICIAL Y PERSONALIZACIÓN
+        // ------------------------------------------
+        // Cambia esta fecha (Año-Mes-Día) por su aniversario:
+        const DEFAULT_START_DATE = "2026-12-12";
+
+        // Fotos de ejemplo (Unsplash románticas). Puedes cambiar las URLs o subir las tuyas desde el botón en la web.
+        const memories = [
+            {
+                img: "foto1.jpg",
+                date: "Un día mágico",
+                caption: "Cuando entendí que contigo todo es mejor.",
+                tilt: "-rotate-2"
+            },
+            {
+                img: "foto2.jpg",
+                date: "Atardecer juntos",
+                caption: "Tu mano en la mía es mi lugar favorito.",
+                tilt: "rotate-2"
+            },
+            {
+                img: "foto4.jpeg",
+                date: "Risas infinitas",
+                caption: "Nuestros paseos y conversaciones sin fin.",
+                tilt: "-rotate-1"
+            },
+            {
+                img: "foto5.jpg",
+                date: "Momentos simples",
+                caption: "A tu lado hasta la rutina se vuelve especial.",
+                tilt: "rotate-3"
+            },
+            {
+                img: "foto6.jpg",
+                date: "Mi paz",
+                caption: "El mejor abrazo siempre es el tuyo.",
+                tilt: "-rotate-2"
+            },
+            {
+                img: "foto7.jpg",
+                date: "Por muchos más",
+                caption: "Estoy emocionado por todo lo que nos falta vivir.",
+                tilt: "rotate-1"
+            }
+        ];
+
+        // Cupones románticos
+        const coupons = [
+            { title: "Cena a la luz de las velas", desc: "Yo cocino o elegimos tu restaurante favorito. ¡Tú mandas hoy!", icon: "utensils" },
+            { title: "Noche de películas", desc: "Palomitas, cobijas y tú eliges todas las películas sin quejas.", icon: "film" },
+            { title: "Un masaje relajante", desc: "30 minutos de masaje en espalda o pies para quitarte el estrés.", icon: "sparkles" },
+            { title: "Escape de fin de semana", desc: "Un paseo sorpresa juntos para desconectar del mundo.", icon: "map-pin" }
+        ];
+
+        // ------------------------------------------
+        // 2. ABRIR EL REGALO (HERO -> CONTENIDO)
+        // ------------------------------------------
+        function openGift() {
+            const hero = document.getElementById('hero');
+            const main = document.getElementById('mainContent');
+            
+            // Iniciar música automáticamente al interactuar
+            startMusic();
+
+            // Ocultar hero con transición suave
+            hero.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                hero.style.display = 'none';
+                main.classList.remove('hidden');
+                setTimeout(() => {
+                    main.classList.remove('opacity-0');
+                    checkReveal();
+                }, 50);
+            }, 600);
+            
+            launchHeartRain();
+        }
+
+        // ------------------------------------------
+        // 3. CONTADOR DE TIEMPO JUNTOS
+        // ------------------------------------------
+        const startDateInput = document.getElementById('startDateInput');
+        startDateInput.value = DEFAULT_START_DATE;
+
+        function updateCounter() {
+            const start = new Date(startDateInput.value + "T00:00:00").getTime();
+            const now = new Date().getTime();
+            let diff = now - start;
+            if (diff < 0) diff = 0;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCounter, 1000);
+        startDateInput.addEventListener('change', updateCounter);
+        updateCounter();
+
+        // ------------------------------------------
+        // 4. SOBRE DIGITAL Y CARTA
+        // ------------------------------------------
+        function openEnvelope() {
+            const wrapper = document.getElementById('envelopeWrapper');
+            if (!wrapper.classList.contains('open')) {
+                wrapper.classList.add('open');
+                setTimeout(() => {
+                    document.getElementById('letterModal').classList.remove('hidden');
+                    document.getElementById('letterModal').classList.add('flex');
+                }, 900);
+            } else {
+                document.getElementById('letterModal').classList.remove('hidden');
+                document.getElementById('letterModal').classList.add('flex');
+            }
+        }
+        function closeLetterModal() {
+            document.getElementById('letterModal').classList.add('hidden');
+            document.getElementById('letterModal').classList.remove('flex');
+        }
+
+        // ------------------------------------------
+        // 5. GALERÍA POLAROID & SUBIDA DE FOTOS
+        // ------------------------------------------
+        function renderGallery() {
+            const gallery = document.getElementById('polaroidGallery');
+            gallery.innerHTML = '';
+            memories.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `polaroid relative rounded-sm ${item.tilt}`;
+                card.onclick = () => openLightbox(item);
+                card.innerHTML = `
+                    <div class="washi-tape"></div>
+                    <img src="${item.img}" alt="${item.caption}" class="rounded-sm bg-blush/30">
+                    <div class="mt-3 text-center">
+                        <p class="text-[10px] uppercase tracking-widest text-gold font-semibold">${item.date}</p>
+                        <p class="font-serif italic text-burgundy text-sm mt-1">${item.caption}</p>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+        renderGallery();
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                memories.unshift({
+                    img: e.target.result,
+                    date: "Nuevo recuerdo",
+                    caption: "Subido especialmente para ti ❤️",
+                    tilt: Math.random() > 0.5 ? "rotate-2" : "-rotate-2"
+                });
+                renderGallery();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openLightbox(item) {
+            document.getElementById('lightboxImg').src = item.img;
+            document.getElementById('lightboxDate').textContent = item.date;
+            document.getElementById('lightboxCaption').textContent = item.caption;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.getElementById('lightboxModal').classList.add('flex');
+        }
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.getElementById('lightboxModal').classList.remove('flex');
+        }
+
+        // ------------------------------------------
+        // 6. CUPONERA DE AMOR
+        // ------------------------------------------
+        function renderCoupons() {
+            const container = document.getElementById('couponsContainer');
+            coupons.forEach((c, idx) => {
+                const div = document.createElement('div');
+                div.className = "coupon-card rounded-2xl p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4";
+                div.innerHTML = `
+                    <div class="flex items-center gap-4 text-center sm:text-left">
+                        <div class="w-12 h-12 rounded-full bg-blush/60 flex items-center justify-center flex-shrink-0 text-burgundy">
+                            <i data-lucide="${c.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-lg text-burgundy">${c.title}</h4>
+                            <p class="text-xs text-deepWine/70 mt-1">${c.desc}</p>
+                        </div>
+                    </div>
+                    <button onclick="redeemCoupon(this)" class="px-5 py-2 rounded-full bg-burgundy text-cream text-xs font-medium tracking-wide hover:bg-deepWine transition cursor-pointer flex-shrink-0">
+                        Canjear
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+            lucide.createIcons();
+        }
+        renderCoupons();
+
+        function redeemCoupon(btn) {
+            const card = btn.closest('.coupon-card');
+            if (card.dataset.redeemed) return;
+            card.dataset.redeemed = "true";
+            btn.disabled = true;
+            btn.classList.add('opacity-30');
+            
+            const stamp = document.createElement('div');
+            stamp.className = 'stamp-redeemed';
+            stamp.innerText = '¡Canjeado!';
+            card.appendChild(stamp);
+            
+            launchHeartRain();
+        }
+
+   // ------------------------------------------
+        // 7. REPRODUCTOR DE MÚSICA (SOLO MP3)
+        // ------------------------------------------
+        let isPlaying = false;
+        let useCustomAudio = false;
+
+        const DEFAULT_SONG_SRC = "cancion.mp3"; // Nombre de tu archivo MP3 en la carpeta (déjalo "" si aún no pones uno)
+        const DEFAULT_SONG_TITLE = "Nuestra canción"; // Título que aparecerá en el reproductor
+
+        function setupDefaultSong() {
+            const audioEl = document.getElementById('customAudio');
+            if (DEFAULT_SONG_SRC && audioEl) {
+                useCustomAudio = true;
+                audioEl.src = DEFAULT_SONG_SRC;
+                const titleEl = document.getElementById('trackTitle');
+                const subEl = document.getElementById('trackSubtitle');
+                if (titleEl) titleEl.textContent = DEFAULT_SONG_TITLE;
+                if (subEl) subEl.textContent = "Tu canción especial";
+            }
+        }
+
+        function startMusic() {
+            const audioEl = document.getElementById('customAudio');
+            if (!useCustomAudio || !audioEl || !audioEl.src) return;
+
+            isPlaying = true;
+            updatePlayerUI();
+            audioEl.play().catch(() => {
+                isPlaying = false;
+                updatePlayerUI();
+            });
+        }
+
+        function pauseMusic() {
+            const audioEl = document.getElementById('customAudio');
+            isPlaying = false;
+            updatePlayerUI();
+            if (audioEl) {
+                audioEl.pause();
+            }
+        }
+
+        function toggleMusic() {
+            if (isPlaying) pauseMusic();
+            else startMusic();
+        }
+
+        function updatePlayerUI() {
+            const vinyl = document.getElementById('vinylDisc');
+            const playIcon = document.getElementById('playIcon');
+            if (isPlaying) {
+                vinyl.classList.remove('vinyl-paused');
+                vinyl.classList.add('vinyl-spinning');
+                playIcon.setAttribute('data-lucide', 'pause');
+            } else {
+                vinyl.classList.remove('vinyl-spinning');
+                vinyl.classList.add('vinyl-paused');
+                playIcon.setAttribute('data-lucide', 'play');
+            }
+            lucide.createIcons();
+        }
+
+        function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            useCustomAudio = true;
+
+            const audioEl = document.getElementById('customAudio');
+            audioEl.src = URL.createObjectURL(file);
+            document.getElementById('trackTitle').textContent = file.name.replace(/\.[^/.]+$/, "");
+            document.getElementById('trackSubtitle').textContent = "Tu canción especial";
+            startMusic();
+        }
+
+        function togglePlayerMinimize() {
+            document.getElementById('playerExpanded').classList.toggle('hidden');
+            document.getElementById('playerMinimized').classList.toggle('hidden');
+        }
+
+        setupDefaultSong();
+        // ------------------------------------------
+        // 8. ANIMACIONES DE SCROLL (REVEAL)
+        // ------------------------------------------
+        function checkReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkReveal);
+
+        // ------------------------------------------
+        // 9. CANVAS DE PÉTALOS Y LLUVIA DE CORAZONES
+        // ------------------------------------------
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let burstParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Pétalos sutiles flotando
+        for (let i = 0; i < 24; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 6 + 4,
+                speedY: Math.random() * 0.6 + 0.3,
+                speedX: Math.sin(Math.random() * Math.PI * 2) * 0.4,
+                opacity: Math.random() * 0.35 + 0.15,
+                rotation: Math.random() * 360
+            });
+        }
+
+        function launchHeartRain() {
+            for (let i = 0; i < 40; i++) {
+                burstParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height + Math.random() * 40,
+                    size: Math.random() * 14 + 10,
+                    speedY: -(Math.random() * 4 + 3),
+                    speedX: (Math.random() - 0.5) * 3,
+                    opacity: 1,
+                    color: i % 2 === 0 ? '#6D2E46' : '#D49A9A'
+                });
+            }
+        }
+
+        function drawHeart(x, y, size, color, opacity) {
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-size/2, -size/2, -size, size/3, 0, size);
+            ctx.bezierCurveTo(size, size/3, size/2, -size/2, 0, 0);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Pétalos de fondo
+            particles.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                if (p.y > canvas.height + 20) {
+                    p.y = -20;
+                    p.x = Math.random() * canvas.width;
+                }
+                drawHeart(p.x, p.y, p.size, '#D49A9A', p.opacity);
+            });
+
+            // Lluvia especial de corazones
+            burstParticles.forEach((b, idx) => {
+                b.y += b.speedY;
+                b.x += b.speedX;
+                b.opacity -= 0.008;
+                if (b.opacity <= 0) {
+                    burstParticles.splice(idx, 1);
+                } else {
+                    drawHeart(b.x, b.y, b.size, b.color, b.opacity);
+                }
+            });
+
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+    </script>
+</body>
+</html>
